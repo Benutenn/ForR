@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday Rana</title>
+
+<style>
+
+body{
+margin:0;
+padding:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+font-family:Georgia,serif;
+overflow:hidden;
+color:white;
+
+/* galaxy background */
+
+background:linear-gradient(-45deg,#0f0c29,#302b63,#24243e,#7209b7);
+background-size:400% 400%;
+animation:bgMove 18s infinite alternate;
+}
+
+@keyframes bgMove{
+0%{background-position:0% 50%}
+100%{background-position:100% 50%}
+}
+
+/* glowing lights */
+
+.glow{
+position:absolute;
+width:500px;
+height:500px;
+border-radius:50%;
+filter:blur(150px);
+opacity:0.5;
+animation:moveGlow 20s infinite alternate;
+}
+
+.glow1{
+background:#ff006e;
+top:-150px;
+left:-150px;
+}
+
+.glow2{
+background:#8338ec;
+bottom:-150px;
+right:-150px;
+}
+
+@keyframes moveGlow{
+0%{transform:translate(0,0)}
+100%{transform:translate(200px,-150px)}
+}
+
+/* heart */
+
+.center-heart{
+font-size:110px;
+color:#ff0040;
+cursor:pointer;
+text-shadow:0 0 20px #ff0040,0 0 60px #ff0040;
+animation:beat 1s infinite alternate;
+z-index:5;
+}
+
+@keyframes beat{
+from{transform:scale(1)}
+to{transform:scale(1.2)}
+}
+
+.message{
+margin-top:20px;
+font-size:28px;
+text-align:center;
+letter-spacing:2px;
+text-shadow:0 0 10px white;
+z-index:5;
+}
+
+/* floating hearts */
+
+.particle{
+position:absolute;
+bottom:-10%;
+color:#ff4d6d;
+animation:floatUp linear infinite;
+opacity:0.7;
+}
+
+@keyframes floatUp{
+0%{
+transform:translateY(0) rotate(0deg);
+opacity:0;
+}
+10%{opacity:1}
+90%{opacity:1}
+100%{
+transform:translateY(-120vh) rotate(360deg);
+opacity:0;
+}
+}
+
+/* shooting stars */
+
+.star{
+position:absolute;
+width:3px;
+height:3px;
+background:white;
+border-radius:50%;
+animation:shoot 5s linear infinite;
+}
+
+@keyframes shoot{
+0%{
+transform:translate(0,0);
+opacity:0;
+}
+10%{opacity:1}
+100%{
+transform:translate(-800px,400px);
+opacity:0;
+}
+}
+
+#youtube-player{
+display:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="glow glow1"></div>
+<div class="glow glow2"></div>
+
+<div id="youtube-player"></div>
+
+<div class="center-heart" id="heart">❤️</div>
+
+<div class="message" id="text">
+Happy Birthday Rana 🎂
+</div>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+
+<script>
+
+/* youtube music */
+
+let player;
+const youtubeId='iKl4MGkwLy0';
+
+function onYouTubeIframeAPIReady(){
+player=new YT.Player('youtube-player',{
+height:'0',
+width:'0',
+videoId:youtubeId,
+playerVars:{autoplay:0,controls:0}
+});
+}
+
+/* messages */
+
+const messages=[
+"Happy Birthday Rana 🎉",
+"You are the best sister anyone could ask for ❤️",
+"I hope your day is full of joy and laughter ✨",
+"May this year bring you success and happiness 🌸",
+"Enjoy your special day Rana 🎂"
+];
+
+let i=0;
+
+const text=document.getElementById("text");
+const heart=document.getElementById("heart");
+
+/* typing animation */
+
+function typeMessage(msg){
+text.innerHTML="";
+let index=0;
+
+let typing=setInterval(()=>{
+
+text.innerHTML+=msg[index];
+
+index++;
+
+if(index>=msg.length){
+clearInterval(typing);
+}
+
+},50);
+}
+
+/* heart click */
+
+heart.addEventListener("click",()=>{
+
+if(player && player.playVideo){
+player.playVideo();
+}
+
+i=(i+1)%messages.length;
+
+typeMessage(messages[i]);
+
+createExplosion();
+
+});
+
+/* floating hearts */
+
+function createParticles(){
+
+for(let i=0;i<40;i++){
+
+let p=document.createElement("div");
+
+p.className="particle";
+
+p.innerText="❤️";
+
+p.style.left=Math.random()*100+"vw";
+
+p.style.fontSize=(Math.random()*25+10)+"px";
+
+p.style.animationDuration=(Math.random()*10+5)+"s";
+
+document.body.appendChild(p);
+
+}
+
+}
+
+/* heart explosion */
+
+function createExplosion(){
+
+for(let i=0;i<15;i++){
+
+let p=document.createElement("div");
+
+p.className="particle";
+
+p.innerText="💖";
+
+p.style.left="50vw";
+
+p.style.bottom="40vh";
+
+p.style.fontSize="30px";
+
+p.style.animationDuration="3s";
+
+document.body.appendChild(p);
+
+}
+
+}
+
+/* shooting stars */
+
+function createStars(){
+
+for(let i=0;i<10;i++){
+
+let s=document.createElement("div");
+
+s.className="star";
+
+s.style.top=Math.random()*100+"vh";
+
+s.style.left=Math.random()*100+"vw";
+
+s.style.animationDelay=Math.random()*5+"s";
+
+document.body.appendChild(s);
+
+}
+
+}
+
+createParticles();
+createStars();
+
+</script>
+
+</body>
+</html>
